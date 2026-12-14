@@ -1,9 +1,9 @@
 // Ridimensionamento CSA: confronto completo con la pubblicazione 1.8.18.
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import fs,{read1819} from '../tests/release-1819-fs.mjs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {getDocument,OPS,Util} from 'pdfjs-dist/legacy/build/pdf.mjs';import {PDFDocument,PDFName,PDFRawStream} from 'pdf-lib';import sharp from 'sharp';
 import {loadReview} from './review-runtime.mjs';import {read1818} from '../tests/release-1818-fs.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'revisione/1.8.19'),sha=b=>createHash('sha256').update(b).digest('hex'),plain=x=>JSON.parse(JSON.stringify(x));
-const current=loadReview(root),before=loadReview(root,{read:p=>read1818(p,'utf8')}),release=JSON.parse(fs.readFileSync(path.join(root,'version.json')));
+const current=loadReview(root,{read:n=>read1819(n,'utf8')}),before=loadReview(root,{read:p=>read1818(p,'utf8')}),release=JSON.parse(fs.readFileSync(path.join(root,'version.json')));
 assert.equal(release.version,'1.8.19');assert.equal(current.data.prontuario.version,'7.21');assert.equal(current.views.length,172);assert.equal(current.data.catalog.length,112);assert.equal(current.data.sources.length,17);
 assert.deepEqual(plain(current.views),plain(before.views),'Tutti i campi, importi, formule, titoli e varianti delle 172 viste devono rimanere invariati');
 const expected=plain(before.data);expected.prontuario.version='7.21';expected.sources[2]=plain(current.data.sources[2]);assert.deepEqual(plain(current.data),expected,'Nessun altro dato modificato');

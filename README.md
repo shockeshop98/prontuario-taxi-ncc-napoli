@@ -1,3 +1,7 @@
+# PWA 1.8.20 / PDF 7.22 — 14 dicembre 2026
+
+Decisioni dell’autore: I01 Taxi aggiornata nei soli riferimenti, formula e accessoria, con ritiro attestato solo se eseguito; rimosse esclusivamente R02/R03 NCC, conservate le corrispondenti Taxi. Altri contenuti, importi, punti, loghi e crediti invariati. 170 viste e 191 pagine. [Rapporto e osservazioni separate](RAPPORTO_REVISIONE_1.8.20.md). **Salvare nuovamente il PDF 7.22 nella PWA per l’uso offline.**
+
 # PWA 1.8.19 / PDF 7.21 — 24 novembre 2026
 
 Logo CSA ridotto del 25% nella PWA e nella copertina PDF, intero e proporzionato, centrato tra gli altri stemmi invariati. Schede, importi, formule, riferimenti, testi e crediti conservati. [Rapporto e verifiche](RAPPORTO_REVISIONE_1.8.19.md). **Salvare nuovamente il PDF 7.21 nella PWA per usarlo offline.**

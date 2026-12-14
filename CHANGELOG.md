@@ -1,3 +1,9 @@
+# 1.8.20 / PDF 7.22 — 14 dicembre 2026
+
+- Applicate soltanto le decisioni dell’autore su I01 Taxi: riferimenti e formula esatti, sospensione della carta di circolazione per un mese, attestazione del ritiro subordinata all’esecuzione.
+- Rimosse soltanto R02/R03 NCC dai percorsi attivi; viste Taxi, altri contenuti e tutti gli importi conservati. Nessuna validazione normativa completa dichiarata; osservazioni separate nel rapporto.
+- PDF rigenerato: 170 viste, 191 pagine, 170 destinazioni. Versione, build e cache aggiornate; controlli mobili e offline. [Rapporto](RAPPORTO_REVISIONE_1.8.20.md).
+
 # 1.8.19 / PDF 7.21 — 24 novembre 2026
 
 - Logo CSA ridotto al 75% delle dimensioni precedenti su desktop/mobile e nella copertina PDF, conservando immagine intera, proporzioni e centraggio; gli altri due stemmi restano invariati.

@@ -1,6 +1,6 @@
 // Verifica puntuale del TXT originale e delle decisioni applicate, distinta dalla validazione normativa.
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {loadReview} from './review-runtime.mjs';
-const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'revisione/1.8.16'),r=loadReview(root),scope=JSON.parse(fs.readFileSync(path.join(root,'tests/ultime-scope.json'))),contract=JSON.parse(fs.readFileSync(path.join(root,'tests/ultime-delivery.json'))),sha=b=>createHash('sha256').update(b).digest('hex');
+import fs,{read1819} from '../tests/release-1819-fs.mjs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {loadReview} from './review-runtime.mjs';
+const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'revisione/1.8.16'),r=loadReview(root,{read:n=>read1819(n,'utf8')}),scope=JSON.parse(fs.readFileSync(path.join(root,'tests/ultime-scope.json'))),contract=JSON.parse(fs.readFileSync(path.join(root,'tests/ultime-delivery.json'))),sha=b=>createHash('sha256').update(b).digest('hex');
 assert.equal(sha(JSON.stringify(scope.map(q=>q.request.trim().replaceAll('\r\n','\n')))),contract.requestBlocksSha256,'53 blocchi della consegna finale');
 const inputPath=path.join(root,contract.originalInput.file),input=fs.existsSync(inputPath)?fs.readFileSync(inputPath):null;
 if(input){assert.equal(sha(input),contract.originalInput.sha256);const blocks=input.toString().trim().split(/\r?\n\s*\r?\n/);assert.equal(blocks.length,53);for(let i=0;i<blocks.length;i++)assert.equal(scope[i].request.trim(),blocks[i].trim());}

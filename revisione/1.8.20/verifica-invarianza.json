@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-14T11:07:47.221Z",
+  "baseCommit": "82cf15cd0e7e12a7ff6314aa59dcc8750b816faf",
+  "release": {
+    "version": "1.8.20",
+    "updated_at": "2026-12-14",
+    "build_id": "56ea39709c7eb2b4edab8297982c1aa7afaf09326bcafacb27a6ba079025d8b6"
+  },
+  "views": 170,
+  "services": {
+    "Taxi": 104,
+    "NCC": 58,
+    "equine": 8
+  },
+  "protectedViews": 169,
+  "allSurvivingAmountsUnchanged": true,
+  "I01": {
+    "ref": "CdS art. 86 c. 3; L. 21/1992, art. 13 c. 1.",
+    "formula": "Con il veicolo indicato, con C.P. n. […], effettuava una corsa ordinaria a tassametro mantenendo il dispositivo spento, non consentendo la determinazione del corrispettivo secondo le tariffe amministrate comunali. Nella fattispecie: […]. Copia del presente verbale sarà inviata all’Ufficio Corso Pubblico.",
+    "cds": "Sospensione della carta di circolazione per un mese.",
+    "attestation": "Il documento di circolazione è ritirato e sarà trasmesso con copia del verbale all’UMC entro cinque giorni.",
+    "otherFieldsAndPointsPreserved": true
+  },
+  "removedOnly": [
+    "NCC/R02",
+    "NCC/R03"
+  ],
+  "taxiR02R03Unchanged": true,
+  "pdf": {
+    "version": "7.22",
+    "pages": 191,
+    "destinations": 170,
+    "formulas": 169,
+    "bytes": 5817835,
+    "sha256": "ec897e9da5214735433bb3bb466e999bf5a858d0a14468d077564d3b4529226a",
+    "all169UnchangedCardTextsVerified": true,
+    "logosUnchanged": true
+  },
+  "originalsVerified": 30,
+  "normativeValidationComplete": false
+}

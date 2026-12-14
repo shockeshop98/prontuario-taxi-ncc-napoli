@@ -273,12 +273,12 @@
     return tree({code,type,title:ncc&&code==='G27'?'Contachilometri NCC inefficiente':ncc&&code==='G33'?'NCC: guasto di un dispositivo — relazione':item.title,formula,options,category,payment,ref,notes,responsibility,acts,close:!['I06','R37','R38','I02','N01','N02','N03','N12'].includes(code),relation:category==='relation',group:item.group});
   }
   const definitions=new Map();
-  function get(item,type){const key=item.code+'/'+type;if(!definitions.has(key))definitions.set(key,definition(item,type));let model=definitions.get(key);model=w.prontuarioNccPrimaDefinition?w.prontuarioNccPrimaDefinition(item,type,model):model;return w.prontuarioUltimeDefinition?w.prontuarioUltimeDefinition(item,type,model):model;}
+  function get(item,type){if(type==='NCC'&&['R02','R03'].includes(item.code))return null;const key=item.code+'/'+type;if(!definitions.has(key))definitions.set(key,definition(item,type));let model=definitions.get(key);model=w.prontuarioNccPrimaDefinition?w.prontuarioNccPrimaDefinition(item,type,model):model;return w.prontuarioUltimeDefinition?w.prontuarioUltimeDefinition(item,type,model):model;}
   w.prontuarioTerzaDefinition=get;
   w.prontuarioTerzaRemoved=removed;
   w.prontuarioTerzaApplies=(item,type)=>!!get(item,type);
   w.prontuarioServiceItem=(item,type)=>{
-    if(!item)return item;const model=get(item,type);
+    if(!item)return item;if(type==='NCC'&&['R02','R03'].includes(item.code))return null;const model=get(item,type);
     return model?{...item,title:model.title,ref:model.ref,verbaleRef:model.ref,payments:[model.payment],reviewType:type,referenceOnly:model.relation,formula:model.formula,facts:model.formula,notes:model.notes,tip:model.notes[0]||'',responsibility:model.responsibility,documents:'Acquisire titolo, atto e fonte del riscontro pertinenti al fatto.',sources:model.sourceIds||['REV1814',...(model.ref.includes('Regolamento comunale')?['REG']:[])],sourceIndices:model.sourceIndices||[14]}:tree(item);
   };
   const prevLayout=w.prontuarioStaticLayout;
@@ -288,7 +288,7 @@
     result.rows=result.sections.flatMap(s=>s.rows);return result;
   };
   function selectedModel(item,type,choice=0){const model=get(item,type);if(!model)return null;const option=choice>0?model.options[choice-1]:null;return {...model,...(option?{formula:option.text,category:option.category||model.category,payment:option.payment||rates[option.category]||model.payment}:{}),relation:!!model.conditionalRelation||(option?.category||model.category)==='relation'};}
-  function formula(item,type,choice=0,done=[],verbale=false,context={}){const m=selectedModel(item,type,choice);return [m.formula,...m.acts.filter(a=>done.includes(a.id)&&(!a.condition||context[a.condition])&&(!a.category||a.category===m.category)).map(a=>a.text),m.close&&(!m.relation||verbale)?close:''].filter(Boolean).join(' ');}
+  function formula(item,type,choice=0,done=[],verbale=false,context={}){const m=selectedModel(item,type,choice);if(!m)return '';return [m.formula,...m.acts.filter(a=>done.includes(a.id)&&(!a.condition||context[a.condition])&&(!a.category||a.category===m.category)).map(a=>a.text),m.close&&(!m.relation||verbale)?close:''].filter(Boolean).join(' ');}
   w.prontuarioTerzaFormula=formula;
   function amounts(model){
     if(model.category==='pos')return '<p>€ 30 + 4% del valore della transazione rifiutata. Usare la calcolatrice in fondo alla scheda. Pagamento in misura ridotta non ammesso (art.16 L.689/1981 escluso).</p>';
