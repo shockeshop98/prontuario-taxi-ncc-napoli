@@ -1,3 +1,8 @@
+# 1.8.21 / PDF 7.23 — 14 dicembre 2026
+
+- Corretta esclusivamente la tabella I01 Taxi per l’art. 86 c. 3 lett. a: €178–672, PMR €178, cinque giorni €124,60, oltre sessanta giorni €336 e spese con procedura ex art. 203 c. 3. Sconto del 30% ammesso con sospensione della carta, distinta dalla patente; fonti ufficiali verificate.
+- Formula, norme, accessoria e attestazioni I01 invariate; altre 169 viste e importi intatti. R02/R03 NCC restano rimosse e Taxi conservate. PDF rigenerato, versione/build/cache aggiornate. [Rapporto](RAPPORTO_REVISIONE_1.8.21.md).
+
 # 1.8.20 / PDF 7.22 — 14 dicembre 2026
 
 - Applicate soltanto le decisioni dell’autore su I01 Taxi: riferimenti e formula esatti, sospensione della carta di circolazione per un mese, attestazione del ritiro subordinata all’esecuzione.

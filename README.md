@@ -1,3 +1,7 @@
+# PWA 1.8.21 / PDF 7.23 — 14 dicembre 2026
+
+Corretta soltanto la tabella I01 Taxi: €178–672, PMR €178, entro cinque giorni €124,60; oltre sessanta giorni €336 più spese, senza pagamento e ricorso nei termini. Fonti ufficiali ACI artt. 86, 202 e 203 verificate; la sospensione della carta non esclude lo sconto previsto dall’art. 202. Formula, norme, accessoria, attestazioni e tutte le altre schede conservate. [Rapporto e fonti](RAPPORTO_REVISIONE_1.8.21.md). **Salvare nuovamente il PDF 7.23 nella PWA per l’uso offline.**
+
 # PWA 1.8.20 / PDF 7.22 — 14 dicembre 2026
 
 Decisioni dell’autore: I01 Taxi aggiornata nei soli riferimenti, formula e accessoria, con ritiro attestato solo se eseguito; rimosse esclusivamente R02/R03 NCC, conservate le corrispondenti Taxi. Altri contenuti, importi, punti, loghi e crediti invariati. 170 viste e 191 pagine. [Rapporto e osservazioni separate](RAPPORTO_REVISIONE_1.8.20.md). **Salvare nuovamente il PDF 7.22 nella PWA per l’uso offline.**

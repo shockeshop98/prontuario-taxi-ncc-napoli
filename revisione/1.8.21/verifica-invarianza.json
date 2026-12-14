@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-14T12:45:06.804Z",
+  "baseCommit": "251341a3470a3b4e13e1b8d96cd7f05596abf216",
+  "release": {
+    "version": "1.8.21",
+    "updated_at": "2026-12-14",
+    "build_id": "ee5da5dd1cafbe41296eccdb48dc4976a79454227bcfbe052e283c2a6fda3e20"
+  },
+  "protectedViews": 169,
+  "views": 170,
+  "onlyI01PaymentTableChanged": true,
+  "other169AmountsAndFieldsUnchanged": true,
+  "approvedI01FieldsAndAttestationsUnchanged": true,
+  "R02R03NccAbsentTaxiPreserved": true,
+  "variantsCreated": 0,
+  "I01": {
+    "before": [
+      "Taxi art.86 c.3-bis",
+      "86–338",
+      "86",
+      "60,20",
+      "169",
+      "Nessuna accessoria CdS"
+    ],
+    "after": [
+      "Taxi art.86 c.3 let. a — prima violazione",
+      "178–672",
+      "178",
+      "124,60",
+      "336",
+      "Nessuna accessoria CdS"
+    ],
+    "fiveDayReductionAllowed": true,
+    "reason": "Art. 202 c. 1 esclude sospensione patente, non carta di circolazione",
+    "after60Days": "Metà del massimo e spese; titolo esecutivo senza pagamento e ricorso nei termini ex art. 203 c. 3"
+  },
+  "sources": [
+    "https://aci.gov.it/codice-della-strada/art-86/",
+    "https://aci.gov.it/codice-della-strada/art-202/",
+    "https://aci.gov.it/codice-della-strada/art-203/"
+  ],
+  "pdf": {
+    "version": "7.23",
+    "pages": 191,
+    "links": 170,
+    "formulas": 169,
+    "bytes": 5818988,
+    "sha256": "54b0042860e8a8afab65487478691973dca050ca8406dc292a6eb1d08651865b",
+    "other190PagesUnchanged": true,
+    "logosUnchanged": true
+  },
+  "originalsVerified": 30
+}

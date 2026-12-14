@@ -1,9 +1,9 @@
 // Decisioni autore 1.8.20: confronto integrale con la pubblicazione precedente.
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import fs,{read1820} from '../tests/release-1820-fs.mjs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {getDocument,OPS,Util} from 'pdfjs-dist/legacy/build/pdf.mjs';import {PDFDocument,PDFName,PDFRawStream} from 'pdf-lib';
 import {loadReview} from './review-runtime.mjs';import {read1819,contract} from '../tests/release-1819-fs.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'revisione/1.8.20'),plain=x=>JSON.parse(JSON.stringify(x)),sha=b=>createHash('sha256').update(b).digest('hex');
-const current=loadReview(root),before=loadReview(root,{read:n=>read1819(n,'utf8')}),w=current.window,release=JSON.parse(fs.readFileSync(path.join(root,'version.json')));
+const current=loadReview(root,{read:n=>read1820(n,'utf8')}),before=loadReview(root,{read:n=>read1819(n,'utf8')}),w=current.window,release=JSON.parse(fs.readFileSync(path.join(root,'version.json')));
 const ref='CdS art. 86 c. 3; L. 21/1992, art. 13 c. 1.',formula='Con il veicolo indicato, con C.P. n. […], effettuava una corsa ordinaria a tassametro mantenendo il dispositivo spento, non consentendo la determinazione del corrispettivo secondo le tariffe amministrate comunali. Nella fattispecie: […]. Copia del presente verbale sarà inviata all’Ufficio Corso Pubblico.',cds='Sospensione della carta di circolazione per un mese.',act='Il documento di circolazione è ritirato e sarà trasmesso con copia del verbale all’UMC entro cinque giorni.';
 assert.equal(release.version,'1.8.20');assert.equal(current.data.prontuario.version,'7.22');assert.equal(current.views.length,170);assert.deepEqual(Array.from(current.layout.sections,s=>s.rows.length),[104,58,8]);
 const normalize=v=>{v=plain(v);delete v.page;delete v.item.docPage;delete v.item.docPages;if(['R02','R03'].includes(v.code))v.item.scope='taxi';return v;};

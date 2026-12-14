@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-14T12:39:18.701Z",
+  "institution": "Automobile Club d’Italia — ente pubblico",
+  "scope": "I01 Taxi, art.86 comma3 prima violazione e regole di pagamento",
+  "sources": [
+    {
+      "url": "https://aci.gov.it/codice-della-strada/art-86/",
+      "article": "86 c.3 lett.a",
+      "min": 178,
+      "max": 672,
+      "suspension": "carta di circolazione, un mese"
+    },
+    {
+      "url": "https://aci.gov.it/codice-della-strada/art-202/",
+      "article": "202 c.1",
+      "pmr": 178,
+      "fiveDays": 124.6,
+      "reductionAllowedWithVehicleRegistrationSuspension": true
+    },
+    {
+      "url": "https://aci.gov.it/codice-della-strada/art-203/",
+      "article": "203 c.3",
+      "after60Days": 336,
+      "expensesAdditional": true,
+      "condition": "assenza di pagamento e ricorso nei termini",
+      "procedure": "titolo esecutivo e riscossione coattiva"
+    }
+  ]
+}
